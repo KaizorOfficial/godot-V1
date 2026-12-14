@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://ilppjqp1y7mj"]
+
+[ext_resource type="Script" uid="uid://oo1miygksq7k" path="res://character_body_3d.gd" id="1_noarx"]
+[ext_resource type="PackedScene" uid="uid://dxxnch32ledpo" path="res://Untitled.glb" id="2_a0tk4"]
+[ext_resource type="PackedScene" uid="uid://bschosnec84ij" path="res://autumn_house.glb" id="3_a0tk4"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_32f61"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_32f61"]
+size = Vector3(1.5535889, 0.22705078, 4.5942383)
+
+[node name="Node3D" type="Node3D" unique_id=549770766]
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1452717263]
+script = ExtResource("1_noarx")
+idle_anim = null
+walk_anim = null
+jump_anim = null
+
+[node name="Untitled" parent="CharacterBody3D" unique_id=155728128 instance=ExtResource("2_a0tk4")]
+transform = Transform3D(-0.035650846, 0, 0.9993643, 0, 0.95605344, 0, -0.9993643, 0, -0.035650846, 3.0119457, 2.067331, 3.5352674)
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D" unique_id=2047528647]
+transform = Transform3D(0.06452127, 0.4907423, -0.8689125, -0.036340114, 0.87130475, 0.48939493, 0.99725443, 0, 0.07405132, 1.855794, 5.6304846, 3.9240298)
+
+[node name="platform" type="StaticBody3D" parent="." unique_id=782130637]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="platform" unique_id=1559697701]
+transform = Transform3D(12.41244, 0, 0, 0, 1, 0, 0, 0, 11.375935, 0.16636801, -0.4052738, -0.046112716)
+mesh = SubResource("PlaneMesh_32f61")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="platform" unique_id=1198742395]
+transform = Transform3D(15.744909, 0, 0, 0, 1, 0, 0, 0, 4.8686666, 0.19042256, -0.3864746, 0.19110888)
+shape = SubResource("BoxShape3D_32f61")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1082502641]
+
+[node name="Sketchfab_Scene" parent="StaticBody3D" unique_id=1907404873 instance=ExtResource("3_a0tk4")]
